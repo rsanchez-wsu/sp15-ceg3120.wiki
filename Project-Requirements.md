@@ -59,7 +59,19 @@ Annika is thrilled to have vanquished so many foes.
 
 Francisco decides he wants to connect to a game server that Brenda told him was running on IP address 10.229.154.17 on TCP port 9703.  Francisco configures his game client application using the XML configuration file.  Unfortunately, he incorrectly enters the IP address as 10.229.154.71.  When he launches the game client, the connection attempt times out and the application shows him a dialog stating that it was unable to connect to the game server.
 
-Francisco is heartbroken because he consideres himself a brilliant military tactician and he was certain he would soundly trash all other opponents.
+Francisco is heartbroken because he considers himself a brilliant military tactician and he was certain he would soundly trash all other opponents.
+
+# Goals and Non-Goals
+
+This section discusses the goals and non-goals of the project from a function perspective.  The purpose for discussing these goals and non-goals here is to give students some guidance for where development effort should be focused.
+
+## Goals
+
+The goals of this project are to produce a simple to play game with simple graphics that helps students achieve the aforementioned educational objectives over the course of the semester and, above all, to have fun while doing it.
+
+## Non-goals
+
+The non-goals of this project (i.e., the things that are to be avoided) include anything which might divert excessive time and effort from the core educational objectives of the project.  These things might include, but are not limited to, focusing too much effort on elaborate graphics, advanced game play, advanced artificial intelligence, etc.  While all of these areas are indeed very interesting, the instructor feels that focusing on them during the course of the academic term will potentially distract from achieving the stated educational objectives.  That said, if students feel that the specific required topics have been adequately covered and their relevant parts implemented in the application, they may feel free to coordinate approval from the instructor to work on an area that would be considered a non-goal.
 
 # Architecture
 
@@ -82,3 +94,4 @@ The **sp15-ceg3120** game server will consist of a server application (daemon) w
 The **sp15-ceg3120** game client will consist of a client application with a GUI component, an XML configuration parser component, and a simple artificial intelligence (AI) component, as in the game client architecture diagram:
 
 ![Game Client Architecture Diagram](https://github.com/rsanchez-wsu/sp15-ceg3120/raw/master/docs/spec/images/game_client_architecture.png)
+
