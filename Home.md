@@ -4,4 +4,6 @@ This wiki serves as both a collaborative space and as a document repository for 
 
 The [[project's requirement specification|Project-Requirements]] is also located here.
 
+Get setup with everything you need to join the project as a [[developer|Developer-Setup]].
+
 Feel free to join in the fun and develop with us.
