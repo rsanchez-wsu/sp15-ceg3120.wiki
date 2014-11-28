@@ -4,7 +4,7 @@
 
 This is the project requirements specification for the **sp15-ceg3120** project.  The name **sp15-ceg3120** will serve as a codename until the class can choose a more suitable name.
 
-The **sp15-ceg3120** project is a multi-player, networked, turn-based strategy game.
+The **sp15-ceg3120** project is a multi-player, networked, turn-based strategy game in which each player moves a tank around a map and attacks other players while trying to be the last remaining tank on the map.
 
 The **sp15-ceg3120** project consists of two primary components: a game server and a game client.  Each component will be network capable, will have a graphical user interface (GUI), will be minimally configurable, and will capable of saving relevant state information in a persistent data store.
 
@@ -28,6 +28,38 @@ Objectives specific to Java:
 - Remote Objects with Remote Method Invocation (RMI)
 
 Ordinarily, a specification document like this one would be restricted to the functional characteristics of the software.  However, there are specific aspects of the Java language and framework which must be covered by this project to achieve the stated educational objectives.  As a result, this specification will in many places prescribe specific aspects of the implementation.
+
+# Scenarios
+
+This section lays out some notional scenarios for how the game will function.
+
+## Scenario 1: Running the Game Server
+
+The game administrator is someone who wants to host a game for one or more players by providing the necessary resources by hosting an instance of the game server.  (The game administrator may also be a player in the game.)
+
+James is a Java hacker and he likes to play around with bleeding edge projects.  He has a very powerful 486 PC which he is pretty sure he can use to host a game server.  James uses an XML configuration file to specify the configuration parameters for the game server application.  The configuration parameters include the IP address and the TCP port on which the game server application should listen for client connections, the required/maximum number of clients (i.e., how many clients are required for the game to start), and the minimum number of clients (i.e., the number of clients at which the game is considered over and a winner declared).
+
+James starts an instance of the game server application, which launches the game server administration console.  The console displays the status of the current game, including whether the game is waiting to start, in progress, or complete; the list of completed games; the database connection status; the avatar, identity, and connection details of each connected player (if any); and the status of each connected player (whether or not it is that player's turn, a countdown timer showing the time remaining for the current player to complete his or her turn, the player's position on the game map, and the player's remaining health).
+
+The console allows James to monitor the progress of the current game, terminate a game in progress, and view the final status of completed games.  The console does not display or render the current game map so as to not give him an unfair advantage if he decides to join as a player while simultaneously being the game administrator.
+
+James thinks it is pretty cool to be able to run such an excellent game server.
+
+## Scenario 2: Connecting to the Game as a Player
+
+Annika is very excited about playing a new game that her friend Junechi sent her.  She gets the IP address and TCP port information from him (10.229.154.17:9703) and configures her game client appropriately.  She fires up the application and it is able to successfully connect to the game server.  She is the 6th player to join the game.  After a waiting one more minute, two other players have joined the game and the server declares that the game has started and that she has been randomly assigned position number 4 in the turn sequence.
+
+The game client application displays the game map with Annika's tank shown at its starting position.  The area immediately around her tank is revealed, and the remainder of the map is darkened.  The user interface also shows the names and avatars of the other players connected to the game, as well as each player's place in the turn sequence.
+
+On each turn, Annika moves her tank around the map (with more of the map being revealed with each movement) until she sees an enemy tank.  When she sees the enemy tank, Annika decides to attack.  After several turns of Annika and her opponent firing at each other, Annika is successful in destroying the opponent.  Annika continues navigating the map destroying the other tanks that she finds.  In then end, though badly damaged, Annika's tank is the last one remaining and the game server declares her the winner.
+
+Annika is thrilled to have vanquished so many foes.
+
+## Scenario 3: Connecting to a Non-existent Game Server
+
+Francisco decides he wants to connect to a game server that Brenda told him was running on IP address 10.229.154.17 on TCP port 9703.  Francisco configures his game client application using the XML configuration file.  Unfortunately, he incorrectly enters the IP address as 10.229.154.71.  When he launches the game client, the connection attempt times out and the application shows him a dialog stating that it was unable to connect to the game server.
+
+Francisco is heartbroken because he consideres himself a brilliant military tactician and he was certain he would soundly trash all other opponents.
 
 # Architecture
 
