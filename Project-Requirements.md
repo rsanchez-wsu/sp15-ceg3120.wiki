@@ -127,6 +127,19 @@ The discussion in this section will refer to this screen mockup:
 
 ![Game Client Interface Mockup](https://github.com/rsanchez-wsu/sp15-ceg3120/raw/master/docs/spec/images/game_client_console_mockup.png)
 
+The game client console consists of two primary areas:
+
+ - A pane at the top which displays the current rendering of the game map
+ - A pane at the bottom which displays the current game status, current player status, and the status of other participants in the game
+
+The game map pane displays the entire game map (64x64 squares).  Areas of the map not yet visited or seen by the player are blacked out.  Areas previously visited or seen by the player but no longer in the current field of view are shown greyed out.  The area immediately around the player's tank, within the field of view, is shown in color.  Both greyed out areas and color areas display grid lines.
+
+The bottom pane is subdivided into two areas.  The upper area displays the status of the current game and the current player.  The lower area displays the status and select information about the other players in the game.
+
+The game status information displayed in the upper status area includes the current status of the game (_Waiting_, _In Progress_, or _Complete_), information about the connection to the server (IP address and connection status), and the number of players remaining in the game.  The player status information displayed in the upper area includes the player's number in the turn sequence, the player's remaining health, the player's numeric position coordinates on the game map, and the player's current state (_Wait_, _Active_, or _Dead_).  If the player's current state is _Active_ then a timer is displayed showing how much time the player has remaining to make his or her move.
+
+The lower status area displays select information about all the players in the game.  Specifically, an avatar for each player, the player's status (_Alive_ or _Dead_), with _Dead_ being indicated by a red _X_ over the player's avatar, and the player's position the last time that the current player was able to see the other player are all displayed inside a status square for that player.  If the other player is in the current player's field of view, then the other player's position is updated on each turn until the other player leaves the current player's field of view.  The currently active player is indicated by a green border highlight in the square corresponding to the active player.  When the game is completed and the server reports the winner, a gold trophy icon is superimposed over the winning player's status square at the bottom of the screen.
+
 # Game Play Specification
 
 This section describes how the game is intended to function.
