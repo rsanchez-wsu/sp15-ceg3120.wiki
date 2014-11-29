@@ -95,3 +95,39 @@ The **sp15-ceg3120** game client will consist of a client application with a GUI
 
 ![Game Client Architecture Diagram](https://github.com/rsanchez-wsu/sp15-ceg3120/raw/master/docs/spec/images/game_client_architecture.png)
 
+# User Interface Specification
+
+This section describes the user interfaces of the game server and the game client, as well as the various interactions that the user is expected to be able to have with the applications.
+
+## Game Server Interface Specification
+
+The discussion in this section will refer to this screen mockup:
+
+![Game Server Interface Mockup](https://github.com/rsanchez-wsu/sp15-ceg3120/raw/master/docs/spec/images/game_server_admin_console_mockup.png)
+
+The game server administrative console consists of two primary content areas:
+ - A pane on the left which displays in tree form the history of games played on that particular server
+ - A pane on the right which displays the state of whichever game (current or historical) is selected in the left pane
+
+The user will be able to manipulate the divider between the two panes to make one side or the other larger or smaller with a corresponding offset on the opposite side.
+
+At the bottom of the screen is a status bar which displays the status of the database connection and the status of the selected game.
+
+The database status part of the status bar will display the name of the database to which a connection has been established or to which a connection has been attempted, along with an area filled in green, yellow, or red, depending upon the health of the connection.  Green signifies that the connection was established and everything is functioning as expected.  Yellow signifies that there is some sort of degradation with the database connection.  It is not anticipated that the yellow status will be used in the initial implementation.  Red signifies that the connection attempt failed, or that an established connection has been abnormally terminated and is no longer active.
+
+The game part of the status bar will display the status of the currently selected game.  If no game is currently selected, this part of the status bar will be blank.  The _Waiting_ status indicates that the currently selected game has not yet started because it is waiting for a sufficient number of players to join the game.  The _In Progress_ status indicates that the currently selected game is under way.  The _Complete_ status indicates that the currently selected game is complete and has been archived.
+
+The left pane of the interface is called _Game History_ and lists the games on this server in a tree structure.  The top-level of the tree structure contains two items: _Current_ and _Previous_.  Under the _Current_ item, is a list of games which are either waiting on enough participants or currently under way.  The initial implementation of the game server will support only one game at a time.  The _Previous_ item will contain an item for each day on which games have previously been played in reverse chronological order (i.e., most recent date at the top, oldest date at the bottom), possibly including the current day if games have previously been played on the current day.  The item corresponding to each day will contain a listing of the games played on that day, with the listing being in reverse chronological order (i.e., most recent game at the top, oldest game at the bottom).  The pane will cause horizontal and/or vertical scrollbars to appear if necessary to allow the user to see all the content in the pane.  Only the game items will be selectable.  The user will not be allowed to select either the _Current_, _Previous_, or date items in the tree.
+
+The right pane of the interface is called _Game Details_ and displays the details of the currently selected game.  If no game is selected this pane will remain blank.  Once a game is selected, the participants in that game are displayed in the _Game Details_ pane.  If the game is a previous game, then the view is static and will not change; it will simply display the status of each player at the conclusion of that game.  If the game selected is a _Waiting_ game, i.e., it is waiting for enough participants in order to start, the display will show the currently joined players and will update to show each new player as he or she joins the game.  If the game selected is an _In Progress_ game then the current players are displayed in the right pane, and the status is updated after each player's turn to reflect the current status of the game.
+
+## Game Client Interface Specification
+
+The discussion in this section will refer to this screen mockup:
+
+![Game Client Interface Mockup](https://github.com/rsanchez-wsu/sp15-ceg3120/raw/master/docs/spec/images/game_client_console_mockup.png)
+
+# Game Play Specification
+
+This section describes how the game is intended to function.
+
