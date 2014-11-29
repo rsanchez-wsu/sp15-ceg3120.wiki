@@ -111,7 +111,7 @@ The game server administrative console consists of two primary content areas:
 
 The user will be able to manipulate the divider between the two panes to make one side or the other larger or smaller with a corresponding offset on the opposite side.
 
-At the bottom of the screen is a status bar which displays the status of the database connection and the status of the selected game.
+At the bottom of the window is a status bar which displays the status of the database connection and the status of the selected game.
 
 The database status part of the status bar will display the name of the database to which a connection has been established or to which a connection has been attempted, along with an area filled in green, yellow, or red, depending upon the health of the connection.  Green signifies that the connection was established and everything is functioning as expected.  Yellow signifies that there is some sort of degradation with the database connection.  It is not anticipated that the yellow status will be used in the initial implementation.  Red signifies that the connection attempt failed, or that an established connection has been abnormally terminated and is no longer active.
 
@@ -132,15 +132,19 @@ The game client console consists of two primary areas:
  - A pane at the top which displays the current rendering of the game map
  - A pane at the bottom which displays the current game status, current player status, and the status of other participants in the game
 
-The game map pane displays the entire game map (64x64 squares).  Areas of the map not yet visited or seen by the player are blacked out.  Areas previously visited or seen by the player but no longer in the current field of view are shown greyed out.  The area immediately around the player's tank, within the field of view, is shown in color.  Both greyed out areas and color areas display grid lines.
+The game map pane displays the entire game map (64x64 squares).  Areas of the map not yet visited or seen by the player are blacked out.  Areas previously visited or seen by the player but no longer in the current field of view are shown greyed out.  The area immediately around the player's tank, within the field of view, is shown in color.  Both greyed out areas and color areas display grid lines.  If the user's window is sized such that the entire map cannot be displayed, veritcal and/or horizontal scroll bars will be added to allow the user to selectively view parts of the map.
 
 The bottom pane is subdivided into two areas.  The upper area displays the status of the current game and the current player.  The lower area displays the status and select information about the other players in the game.
 
 The game status information displayed in the upper status area includes the current status of the game (_Waiting_, _In Progress_, or _Complete_), information about the connection to the server (IP address and connection status), and the number of players remaining in the game.  The player status information displayed in the upper area includes the player's number in the turn sequence, the player's remaining health, the player's numeric position coordinates on the game map, and the player's current state (_Wait_, _Active_, or _Dead_).  If the player's current state is _Active_ then a timer is displayed showing how much time the player has remaining to make his or her move.
 
-The lower status area displays select information about all the players in the game.  Specifically, an avatar for each player, the player's status (_Alive_ or _Dead_), with _Dead_ being indicated by a red _X_ over the player's avatar, and the player's position the last time that the current player was able to see the other player are all displayed inside a status square for that player.  If the other player is in the current player's field of view, then the other player's position is updated on each turn until the other player leaves the current player's field of view.  The currently active player is indicated by a green border highlight in the square corresponding to the active player.  When the game is completed and the server reports the winner, a gold trophy icon is superimposed over the winning player's status square at the bottom of the screen.
+The lower status area displays select information about all the players in the game.  Specifically, an avatar for each player, the player's status (_Alive_ or _Dead_), with _Dead_ being indicated by a red _X_ over the player's avatar, and the player's position the last time that the current player was able to see the other player are all displayed inside a status square for that player.  If the other player is in the current player's field of view, then the other player's position is updated on each turn until the other player leaves the current player's field of view.  The currently active player is indicated by a green border highlight in the square corresponding to the active player.  When the game is completed and the server reports the winner, a gold trophy icon is superimposed over the winning player's status square at the bottom of the window.
 
-# Game Play Specification
+# Gameplay Specification
 
-This section describes how the game is intended to function.
+This section describes how the game is intended to function.  The gameplay of the **sp15-ceg3210** project is intended to be simplistic.  This description in this section will guide development of a game engine, the development of underlying representations of the various game elements (objects that represent the game map, the players, overall game, etc.), and the development of network communication protocols to support the gameplay.  The simplicity will allow the students to develop a relatively complete game experience without focusing too much time and effort on deep aspects of very complex gameplay mechanics and interactions.
+
+## The Game Map
+
+The game will consist of a square map 32 cells high by 32 cells wide.  Each cell will be 32 pixels high by 32 pixels wide.  Each cell may contain one of 5 terrain types: _plain_, _hills_, _forest_, _mountain_, or _lake_.  
 
