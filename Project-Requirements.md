@@ -144,7 +144,24 @@ The lower status area displays select information about all the players in the g
 
 This section describes how the game is intended to function.  The gameplay of the **sp15-ceg3210** project is intended to be simplistic.  This description in this section will guide development of a game engine, the development of underlying representations of the various game elements (objects that represent the game map, the players, overall game, etc.), and the development of network communication protocols to support the gameplay.  The simplicity will allow the students to develop a relatively complete game experience without focusing too much time and effort on deep aspects of very complex gameplay mechanics and interactions.
 
+## Starting the Game
+
+The server will start up and immediately begin listening for clients on TCP port 9703.
+
 ## The Game Map
 
-The game will consist of a square map 32 cells high by 32 cells wide.  Each cell will be 32 pixels high by 32 pixels wide.  Each cell may contain one of 5 terrain types: _plain_, _hills_, _forest_, _mountain_, or _lake_.  
+The game will consist of a square map 32 cells high by 32 cells wide.  Each cell will be 32 pixels high by 32 pixels wide.  Each cell may contain one of 5 terrain types: _plain_, _hills_, _forest_, _mountain_, or _lake_.
+
+## Movement
+
+Each tank will have 4 movement points.  Each of the terrain types has has the following movement costs:
+ - _plain_: 1 point
+ - _hills_: 2 points
+ - _forest_: 2 points
+
+The _mountain_ and _lake_ terrain types are not passable and players are not permitted to move into game map squares with those terrain types.
+
+## Field of View
+
+Each player can see a 7 cell by 7 cell area centered on the player's tank.  At the conclusion of each player's turn, the server will send each player an update for its field view.  Additionally, the currently active player receives an update after each movement.  When the active player receives a field of view update, any previously visible areas that are no longer in the new 7 cell by 7 cell field of view are greyed out and the all the visible cells in the 7 cell by 7 cell field of view are updated.
 
