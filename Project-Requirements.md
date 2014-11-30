@@ -142,26 +142,70 @@ The lower status area displays select information about all the players in the g
 
 # Gameplay Specification
 
-This section describes how the game is intended to function.  The gameplay of the **sp15-ceg3210** project is intended to be simplistic.  This description in this section will guide development of a game engine, the development of underlying representations of the various game elements (objects that represent the game map, the players, overall game, etc.), and the development of network communication protocols to support the gameplay.  The simplicity will allow the students to develop a relatively complete game experience without focusing too much time and effort on deep aspects of very complex gameplay mechanics and interactions.
+This section describes how the game is intended to function.  The gameplay of the **sp15-ceg3210** project is intended to be simplistic.  The description in this section will guide development of a game engine, the development of underlying representations of the various game elements (objects that represent the game map, the players, overall game, etc.), and the development of network communication protocols to support the gameplay.  The simplicity will allow the students to develop a relatively complete game experience without focusing too much time and effort on deep aspects of very complex gameplay mechanics and interactions.
 
 ## Starting the Game
 
-The server will start up and immediately begin listening for clients on TCP port 9703.
+The server will start up and immediately begin listening for clients on TCP port 9703.  By default, the server will listen on all available interfaces.  The specific address or addresses to which the server will bind can be customized in the XML configuration file.  The TCP port on which to listen can also be customized in the XML configuration file.
+
+The server will listen for up to five minutes for enough clients to connect.  The timeout value can be customized in the XML configuration file.
+
+The game requires eight clients to be connected.  Each time a client connects, the server reports to all connected clients the identity of the newly connected player (so that their client applications can render an appropriate status block).  If more clients are still needed, the server sends a message with the time remaining for new clients before the game is aborted.  When the eighth client joins, the server sends a message to all the clients indicating that the game has started.
 
 ## The Game Map
 
-The game will consist of a square map 32 cells high by 32 cells wide.  Each cell will be 32 pixels high by 32 pixels wide.  Each cell may contain one of 5 terrain types: _plain_, _hills_, _forest_, _mountain_, or _lake_.
+The game will consist of a square map 64 cells high by 64 cells wide.  Each cell will be 32 pixels high by 32 pixels wide.  Each cell may contain one of 5 terrain types: _plain_, _hills_, _forest_, _mountain_, or _lake_.
 
-## Movement
+## Field of View
 
-Each tank will have 4 movement points.  Each of the terrain types has has the following movement costs:
+Each player can see a 9 cell by 9 cell area centered on the player's tank.  At the conclusion of each player's turn, the server will send each player an update for its field view.  Additionally, the currently active player receives an update after each movement.  When the active player receives a field of view update, any previously visible areas that are no longer in the new 9 cell by 9 cell field of view are greyed out and the all the visible cells in the 9 cell by 9 cell field of view are updated.
+
+The 9 by 9 field of view may be impacted in the following ways:
+ - Forests and hills reduce by half the remaining field of view in that direction
+ - Mountains block the field of view in that direction
+
+For example, a player is on a square, with the following terrain types in succeeding cells to the east: _plain_, _lake_, _lake_, _plain_, _hills_.  In this scenario, the player will see the _plain_, _lake_, _lake_, and _plain_ cells.  The _hills_ cell is past the field of view, so the player cannot see it.  In a different scenario, the player is on a square with the following terrain types in succeeding cells to the east: _hills_, _plain_, _forest_, _lake_, _lake_.  The player will see the _hills_, _plain_, and _forest_ cells.  After the _hills_ cell, the player would ordinarily see 3 more cells.  However, the presence of the _hills_ cell in that direction reduces the remaining visible range to `ceiling(3/2)`, or 2.  As a result, beyond the _hills_, the player can see the _plain_ and the _forest_, but no further.  In yet a different scenario, the player is on a square with the following terrain types in succeeding cells to the east: _hills_, _mountain_, _lake_, _plain_, _plain_.  The player can see the _hills_ and _mountain_ cells, but no further because the _mountain_ terrain type blocks further view.
+
+It is the responsibility of the server to calculate the cells that are visible to each player prior to each update so that only that part of the game map is sent that player on each update.
+
+## Player Timeout Clock
+
+When a player's turn arrives, 30 seconds are allocated for the player to perform the actions of his or her turn.  The 30 second timeout clock is configurable in the server's XML configuration file.  If the player does not complete all of his or her desired actions in the available 30 seconds, the remainder of the turn is forfeit.  If the player takes no action at all during the 30 second timeout period, the server disqualifies the player from the game.  The player can no longer control his or her tank and no movements are allowed for that tank.  Other players may attack the immobile tank.
+
+## Player Actions
+
+The player can _attack_, _move_, _pass_, and/or let the clock expire.
+
+### Attack
+
+The player is allowed one attack per turn.  The attack must be made before any movement is made.  The player can attack any other player in the field of view.  The probability of hitting an opponent is dependent on how many cells away the opponent is located.  The probabilities are:
+
+ - 1 cell: 80%
+ - 2 cells: 40%
+ - 3 cells: 20%
+ - 4 cells: 10%
+
+Damage is variable, with the damage range being 4 to 10 points per hit.  Distance does not affect the damage amount.
+
+After the attacker fires, whether or not the defending tank has been destroyed it is guaranteed a counterattack.  The probability of hitting the attacker is dependent on distance, exactly as it is for the attacker.  However, the damage range is reduced by 50%, so that the possible damage on counterattack is 2 to 5 points.  Immobilized tanks belonging to players which have timed out from the game are able to counterattack.
+
+### Movement
+
+Each tank will have 4 movement points per turn.  Each of the terrain types has has the following movement costs:
  - _plain_: 1 point
  - _hills_: 2 points
  - _forest_: 2 points
 
-The _mountain_ and _lake_ terrain types are not passable and players are not permitted to move into game map squares with those terrain types.
+The _mountain_ and _lake_ terrain types are not passable and players are not permitted to move into game map squares with those terrain types.  Players are not permitted to move into a square already occupied by another player.  Once any movement is made, no attacks are permitted for the rest of that player's turn.
 
-## Field of View
+### Pass
 
-Each player can see a 7 cell by 7 cell area centered on the player's tank.  At the conclusion of each player's turn, the server will send each player an update for its field view.  Additionally, the currently active player receives an update after each movement.  When the active player receives a field of view update, any previously visible areas that are no longer in the new 7 cell by 7 cell field of view are greyed out and the all the visible cells in the 7 cell by 7 cell field of view are updated.
+The player is permitted to _pass_ for all or part of his or her turn.  If the player performs any other action in the turn (i.e., _attack_ or _move_) then the _pass_ has the same effect as allowing the timeout clock to expire.  However, if no other action is taken in the turn, the player must _pass_ in order to not be removed from the game by the server.
 
+### Timeout Clock Expiration
+
+If the player's 30 second (or as specified by the server) clock runs out, then the rest of the player's turn is forfeit.  If the player took no action during the turn (i.e., no _move_ or _attack_ actions), then the server removes the player from the game and immobilizes the player's tank.  Play proceeds without the removed player.
+
+## Player Health
+
+Each player begins the game with 50 health points.  Health points are lost when opponents successfully attack the player.  There is no way to regain health points.
