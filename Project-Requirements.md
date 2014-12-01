@@ -27,7 +27,7 @@ Objectives specific to Java:
 - JavaBeans
 - Remote Objects with Remote Method Invocation (RMI)
 
-Ordinarily, a specification document like this one would be restricted to the functional characteristics of the software.  However, there are specific aspects of the Java language and framework which must be covered by this project to achieve the stated educational objectives.  As a result, this specification will in many places prescribe specific aspects of the implementation.
+Ordinarily, a specification document like this one would be restricted to the functional characteristics of the software.  However, there are specific aspects of the Java language and framework which must be covered by this project to achieve the stated educational objectives.  As a result, this specification will in many places prescribe specific aspects of the implementation.  However, to keep this particular document from becoming too bloated, the prescribed implementation details are discussed in more depth in the [[Implementation Guidelines|Implementation-Guidelines]] document.
 
 # Scenarios
 
