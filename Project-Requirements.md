@@ -209,3 +209,7 @@ If the player's 30 second (or as specified by the server) clock runs out, then t
 ## Player Health
 
 Each player begins the game with 50 health points.  Health points are lost when opponents successfully attack the player.  There is no way to regain health points.
+
+## Nice-To-Have's
+
+1. The ability to sort the player list/table on the server by individual attributes such as health, time-in-game, score, hit/miss ratio, etc.
