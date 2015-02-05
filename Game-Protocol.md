@@ -1,4 +1,4 @@
-`Client Messages:`
+## Client Messages
 
 `CONNECT [<player-name>] - sent to the server to join the game`
 
@@ -8,9 +8,9 @@
 
 `QUIT [<reason>] - sent to the server to quit the game`
 
-`Server Messages:`
+## Server Messages
 
-`Game initiation:`
+Game initiation:
 
 `WELCOME <player-number> <player-name> <starting-location> - sent to the indivdual player that has just joined`
 
