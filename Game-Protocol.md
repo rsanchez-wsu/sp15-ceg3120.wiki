@@ -22,7 +22,7 @@ Game initiation:
 
 `GAME ENDED <player-name> <player-number> WINS - sent to all clients simultaneously`
 
-`Game play:`
+Game play:
 
 `MAP INFO <map-coordinates> <terrain-type> EMPTY|<player-number> EMPTY|<player-status> ... <map-coordinates> <terrain-type> EMPTY|<player-number> EMPTY|<player-status> - sent to all clients simultaneously, but each client only receives information about the part of the map it can see`
 
