@@ -36,6 +36,8 @@ Game play:
 
 `PLAYER MOVED <player-number> <map-coordinates> - sent to all clients that can see this player in their field of view`
 
+`MOVE POINTS REMAINING <points> - sent to active player`
+
 `PLAYER <player-number> ATTACKING - sent to all clients simultaneously`
 
 `ATTACK HIT|MISS <player-number> <damage-amount> - sent to all clients that can see this player in their field of view`
