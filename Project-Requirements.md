@@ -2,11 +2,11 @@
 
 ## Project Name and Overall Objective
 
-This is the project requirements specification for the **sp15-ceg3120** project.  The name **sp15-ceg3120** will serve as a codename until the class can choose a more suitable name.
+This is the project requirements specification for the **Turn Tanks: Ultimate Destruction** project.
 
-The **sp15-ceg3120** project is a multi-player, networked, turn-based strategy game in which each player moves a tank around a map and attacks other players while trying to be the last remaining tank on the map.
+**Turn Tanks: Ultimate Destruction** is a multi-player, networked, turn-based strategy game in which each player moves a tank around a map and attacks other players while trying to be the last remaining tank on the map.
 
-The **sp15-ceg3120** project consists of two primary components: a game server and a game client.  Each component will be network capable, will have a graphical user interface (GUI), will be minimally configurable, and will capable of saving relevant state information in a persistent data store.
+**Turn Tanks: Ultimate Destruction** consists of two primary components: a game server and a game client.  Each component will be network capable, will have a graphical user interface (GUI), will be minimally configurable, and will capable of saving relevant state information in a persistent data store.
 
 ## Educational Objectives
 
