@@ -35,6 +35,7 @@ Information we are interested in, and can generate from our datapoints
 *   stop time [date]
 *   server listen addr [char]
 *   server listen [int]
+
 ### client table
 *   playerName [char] >composite pk
 *   game uuid [char]  >composite fk
