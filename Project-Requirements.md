@@ -132,7 +132,7 @@ The game client console consists of two primary areas:
  - A pane at the top which displays the current rendering of the game map
  - A pane at the bottom which displays the current game status, current player status, and the status of other participants in the game
 
-The game map pane displays the entire game map (64x64 squares).  Areas of the map not yet visited or seen by the player are blacked out.  Areas previously visited or seen by the player but no longer in the current field of view are shown greyed out.  The area immediately around the player's tank, within the field of view, is shown in color.  Both greyed out areas and color areas display grid lines.  If the user's window is sized such that the entire map cannot be displayed, veritcal and/or horizontal scroll bars will be added to allow the user to selectively view parts of the map.
+The game map pane displays the entire game map (64x64 squares).  Areas of the map not yet visited or seen by the player are blacked out.  Areas previously visited or seen by the player but no longer in the current field of view are shown greyed out.  The greyed out tiles will display what the player has most recently seen at that tile.  The area immediately around the player's tank, within the field of view, is shown in color.  Both greyed out areas and color areas display grid lines.  If the user's window is sized such that the entire map cannot be displayed, veritcal and/or horizontal scroll bars will be added to allow the user to selectively view parts of the map.
 
 The bottom pane is subdivided into two areas.  The upper area displays the status of the current game and the current player.  The lower area displays the status and select information about the other players in the game.
 
@@ -158,7 +158,7 @@ The game will consist of a square map 64 cells high by 64 cells wide.  Each cell
 
 ## Field of View
 
-Each player can see a 9 cell by 9 cell area centered on the player's tank.  At the conclusion of each player's turn, the server will send each player an update for its field view.  Additionally, the currently active player receives an update after each movement.  When the active player receives a field of view update, any previously visible areas that are no longer in the new 9 cell by 9 cell field of view are greyed out and the all the visible cells in the 9 cell by 9 cell field of view are updated.
+Each player can see a 9 cell by 9 cell area centered on the player's tank.  At the conclusion of each player's turn, the server will send each player an update for its field view.  Additionally, the currently active player receives an update after each movement.  When the active player receives a field of view update, any previously visible areas that are no longer in the new 9 cell by 9 cell field of view are greyed out and the all the visible cells in the 9 cell by 9 cell field of view are updated.  The greyed out tiles show what the player has most recently seen in that tile.
 
 The 9 by 9 field of view may be impacted in the following ways:
  - Forests and hills reduce by half the remaining field of view in that direction
